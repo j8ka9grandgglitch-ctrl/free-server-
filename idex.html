@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Envoi Discord</title>
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .panel {
+            background: #1c1c1c;
+            padding: 20px;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100px;
+            border-radius: 5px;
+            border: none;
+            padding: 10px;
+            resize: none;
+            margin-bottom: 10px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #5865F2;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #4752c4;
+        }
+
+        .don {
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #ff5555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel">
+    <div class="don">
+        Faite un don de serveur privé steal a brainrot gratuit !
+    </div>
+
+    <textarea id="message" placeholder="Écris ton message ici..."></textarea>
+    <button onclick="sendMessage()">Envoyer</button>
+</div>
+
+<script>
+    const webhookURL = "https://discord.com/api/webhooks/1453206326896234679/6GtzV32qHMSMttkcrdShN5BDsyP-E_75PGy380hb64JtTLVNZ3EjGAXSiwUwsSwGTXY-";
+
+    function sendMessage() {
+        const message = document.getElementById("message").value;
+
+        if (message.trim() === "") {
+            alert("Le message est vide !");
+            return;
+        }
+
+        fetch(webhookURL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                content: message
+            })
+        })
+        .then(response => {
+            if (response.ok) {
+                alert("Message envoyé !");
+                document.getElementById("message").value = "";
+            } else {
+                alert("Erreur lors de l'envoi.");
+            }
+        })
+        .catch(error => {
+            console.error(error);
+            alert("Erreur réseau.");
+        });
+    }
+</script>
+
+</body>
+</html>
